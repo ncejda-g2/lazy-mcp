@@ -1,0 +1,56 @@
+{
+  "mcp": {
+    "snowflake-readonly": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--refresh",
+        "snowflake-readonly-mcp@latest"
+      ],
+      "timeout": 300000,
+      "environment": {
+        "SNOWFLAKE_ACCOUNT": "YOUR_ACCOUNT_LOCATOR",
+        "SNOWFLAKE_USERNAME": "you@example.com",
+        "SNOWFLAKE_WAREHOUSE": "YOUR_WAREHOUSE",
+        "SNOWFLAKE_ROLE": "YOUR_ROLE"
+      }
+    },
+    "coralogix": {
+      "type": "remote",
+      "description": "interactions with Coralogix logs and observability",
+      "url": "https://api.coralogix.us/mgmt/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_CORALOGIX_API_KEY"
+      },
+      "enabled": true
+    },
+    "metabase-server": {
+      "type": "local",
+      "command": [
+        "npx",
+        "@easecloudio/mcp-metabase-server"
+      ],
+      "environment": {
+        "METABASE_URL": "https://metabase.example.com",
+        "METABASE_API_KEY": "YOUR_METABASE_API_KEY"
+      }
+    },
+    "tavily-websearch": {
+      "type": "remote",
+      "description": "free-tier web search via Tavily",
+      "url": "https://mcp.tavily.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer YOUR_TAVILY_API_KEY"
+      },
+      "enabled": true
+    },
+    "atlassian": {
+      "type": "remote",
+      "description": "Atlassian Jira and Confluence: issues, pages, search, projects",
+      "url": "https://mcp.atlassian.com/v1/mcp",
+      "oauth": true,
+      "timeout": 120000,
+      "enabled": true
+    }
+  }
+}

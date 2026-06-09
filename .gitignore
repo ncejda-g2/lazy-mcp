@@ -1,0 +1,11 @@
+# Never commit real MCP credentials.
+lazy-mcp.json
+.mcp-auth/
+
+# Node
+node_modules/
+bun.lock
+package-lock.json
+
+# OS
+.DS_Store

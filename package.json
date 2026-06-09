@@ -1,0 +1,10 @@
+{
+  "name": "opencode-lazy-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "@opencode-ai/plugin": "1.15.7"
+  }
+}
