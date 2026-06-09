@@ -16,7 +16,39 @@ giving the agent full access when it needs a specific tool.
 It supports local (stdio) servers, remote (streamable HTTP) servers, and remote
 servers behind OAuth 2.1 + PKCE (with a one-time browser login).
 
-## Install
+## Install with an opencode agent (easiest)
+
+Paste this prompt into opencode and let the agent do the setup:
+
+```
+Install the lazy-mcp opencode plugin from https://github.com/ncejda-g2/lazy-mcp into my opencode config. Steps:
+
+1. Download plugins/lazy-mcp.ts from that repo's raw URL
+   (https://raw.githubusercontent.com/ncejda-g2/lazy-mcp/master/plugins/lazy-mcp.ts)
+   and save it to ~/.config/opencode/plugins/lazy-mcp.ts (create the dir if needed).
+
+2. Ensure ~/.config/opencode/package.json exists and has "type": "module" plus these
+   dependencies, MERGING into any existing deps (do not overwrite the file):
+     "@modelcontextprotocol/sdk": "latest"
+     "@opencode-ai/plugin": "1.15.7"
+   Then run `bun install` (or `npm install`) in ~/.config/opencode.
+
+3. In ~/.config/opencode/opencode.json, add this absolute path to the "plugin" array,
+   MERGING into existing config (create the array if absent), with my real home dir:
+     "file://<HOME>/.config/opencode/plugins/lazy-mcp.ts"
+
+4. Download lazy-mcp.example.json from the repo to ~/.config/opencode/lazy-mcp.json
+   ONLY if that file does not already exist. Leave the placeholder credentials for me
+   to fill in — do not invent tokens. Tell me which fields I need to edit.
+
+Then tell me to restart opencode. Do not commit ~/.config/opencode/lazy-mcp.json anywhere.
+```
+
+The agent handles the JSON merges and absolute-path resolution that trip up a plain
+copy/paste. After it finishes, edit `~/.config/opencode/lazy-mcp.json` with your own
+credentials and restart opencode.
+
+## Install manually
 
 1. **Copy the plugin** into your opencode plugins directory:
 
